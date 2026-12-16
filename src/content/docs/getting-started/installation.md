@@ -26,6 +26,72 @@ Build unreleased code from the upstream `main` branch with Cargo and the Rust to
 cargo install --git https://github.com/tokensave-dev/tokensave-cli.git --branch main --locked --force
 ```
 
+### Installing the bleeding-edge development build
+
+The previous command builds the latest CLI source with the Core and MCP versions
+pinned by its manifest and lockfile. To test the latest development code from
+all three repositories together, use Git dependency overrides. This is intended
+for contributors and early testers, not as the recommended stable installation.
+
+[Core](https://github.com/tokensave-dev/tokensave-core) and
+[MCP](https://github.com/tokensave-dev/tokensave-mcp) are Rust libraries compiled
+into the [CLI](https://github.com/tokensave-dev/tokensave-cli) executable. No
+separate installation is required. Install Git, the Rust toolchain and the
+[native build tools](#building-from-source) required by TokenSave before
+continuing.
+
+**Linux and macOS (Bash):**
+
+```bash
+cargo install --git https://github.com/tokensave-dev/tokensave-cli.git --branch main --force \
+  --config "patch.crates-io.tokensave-core.git='https://github.com/tokensave-dev/tokensave-core.git'" \
+  --config "patch.crates-io.tokensave-mcp.git='https://github.com/tokensave-dev/tokensave-mcp.git'"
+```
+
+**Windows (PowerShell):**
+
+```powershell
+cargo install --git https://github.com/tokensave-dev/tokensave-cli.git --branch main --force `
+  --config "patch.crates-io.tokensave-core.git='https://github.com/tokensave-dev/tokensave-core.git'" `
+  --config "patch.crates-io.tokensave-mcp.git='https://github.com/tokensave-dev/tokensave-mcp.git'"
+```
+
+Keep the outer double quotes and inner single quotes. PowerShell can otherwise
+strip the TOML string delimiters and Cargo reports a dotted-key parse error.
+The commands use the default branch (`main`) of both dependency repositories
+and the CLI's default features, including full language support and the TUI.
+
+Do not add `--locked` to these commands: Cargo must resolve the Git overrides.
+The branches must declare compatible crate versions and APIs. Check the Cargo
+build output for the Git source and commit of both `tokensave-core` and
+`tokensave-mcp`. If Cargo reports that a patch was not used, do not assume that
+the latest Git dependency was built; check the version requirements and use
+compatible revisions, or wait until the repositories are aligned. For
+reproducible tests, record all three Git commit hashes.
+
+Before upgrading on Windows, close agents and MCP processes that are using the
+installed executable. After installing, restart the agents and verify the
+installation:
+
+```bash
+tokensave --version
+tokensave doctor
+```
+
+The version string can still match the most recent release candidate even when
+the binary contains newer commits. This build is unreleased and may be unstable.
+Repeat the same installation command to update to newer development commits;
+do not rely on the release-channel upgrader to track Git commits.
+
+To return to the published stable Cargo release, close running agents and use:
+
+```bash
+cargo install tokensave --locked --force
+```
+
+See [Trying the beta](#trying-the-beta) for the published prerelease alternative
+and its separate index storage.
+
 ### Language tiers and release archives
 
 The default Cargo build includes all supported languages. For a smaller build:
