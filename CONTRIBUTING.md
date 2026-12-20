@@ -11,3 +11,7 @@
 ## Deployment and rollback
 
 CI builds a standalone static site and does not deploy to production. Preview hosting and the `docs.tokensave.dev` domain require authorized maintainer configuration after staging/HTTPS/ownership checks. Before cutover, record the served commit and routing, test search, links, mobile/keyboard use and legacy redirects, and document the host's rollback steps. Restore by redeploying the prior build and routing configuration. Do not alter DNS or retire the prior documentation until explicitly approved and verified.
+
+## Rust coding style
+
+For Rust changes, follow the [Rust style guide in AGENTS.md](AGENTS.md#rust-style-guide). It covers which sources are in scope, which rules take precedence, and what authors and reviewers check.
