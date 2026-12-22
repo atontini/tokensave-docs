@@ -27,7 +27,7 @@ Add `.tokensave/` to `.gitignore` so local indexes are not committed.
 
 ## Linked worktrees
 
-Starting with 8.0.0-rc.5, a linked Git worktree is answered only from its own index. To let worktrees that have no index use the one of this checkout, set `share_with_worktrees` in this checkout's project configuration:
+Starting with 8.0.0-rc.5, project discovery does not use the index of a checkout for a linked Git worktree nested inside it. To let nested worktrees that have no index use the one of this checkout, set `share_with_worktrees` in this checkout's project configuration:
 
 ```json
 {
@@ -35,7 +35,9 @@ Starting with 8.0.0-rc.5, a linked Git worktree is answered only from its own in
 }
 ```
 
-The default is `false`. Answers from a borrowed index describe the files of this checkout, not those of the worktree, and carry a notice that says so. If you also set `"strict_tree": true`, MCP code queries refuse a borrowed index instead of showing the notice. See [Linked worktree indexes](/guides/indexing/#linked-worktree-indexes).
+The default is `false`. Answers from a borrowed index describe the files of this checkout, not those of the worktree. A worktree outside this checkout, such as one created with `git worktree add ../feature`, still needs its own index for CLI commands.
+
+This setting covers project discovery. An MCP server started in a worktree without an index can still try [startup fallbacks](/reference/mcp/#which-project-a-call-answers). To make sure that it answers from the worktree, run `tokensave init` there and start it with `tokensave serve --path /path/to/worktree`. See [Linked worktree indexes](/guides/indexing/#linked-worktree-indexes).
 
 ## Agent setup
 

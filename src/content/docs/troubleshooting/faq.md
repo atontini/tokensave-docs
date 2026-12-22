@@ -17,11 +17,16 @@ Run `tokensave sync` from the indexed project. See [indexing and freshness](/gui
 
 ## Why does my worktree have no index?
 
-Starting with 8.0.0-rc.5, each linked Git worktree needs its own index. Run `tokensave init` in the worktree. To use the main checkout's index instead, see [Linked worktrees](/guides/configuration/#linked-worktrees).
+Starting with 8.0.0-rc.5, a linked Git worktree does not use the index of the checkout around it. Run `tokensave init` in the worktree. To let nested worktrees use that index instead, see [Linked worktrees](/guides/configuration/#linked-worktrees).
 
 ## Why does my worktree show another branch's symbols?
 
-It is probably using the index of another checkout. This happens in 7.19.1 for a worktree inside its main checkout, and in later versions when the main checkout sets `share_with_worktrees`. Run `tokensave init` in the worktree to give it its own index.
+It is probably using the index of another checkout. This happens when the worktree has no index of its own and:
+
+- it lies inside its main checkout, on 7.19.1, or on a later version when that checkout sets `share_with_worktrees`
+- an MCP server started in it used one of its [startup fallbacks](/reference/mcp/#which-project-a-call-answers)
+
+Run `tokensave init` in the worktree. To make an MCP server use that index, start it with `tokensave serve --path /path/to/worktree`.
 
 ## Where are command errors explained?
 
