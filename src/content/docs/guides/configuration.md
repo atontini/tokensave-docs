@@ -25,6 +25,18 @@ Hidden directories are pruned by default. If you intentionally need a hidden sou
 
 Add `.tokensave/` to `.gitignore` so local indexes are not committed.
 
+## Linked worktrees
+
+Starting with 8.0.0-rc.5, a linked Git worktree is answered only from its own index. To let worktrees that have no index use the one of this checkout, set `share_with_worktrees` in this checkout's project configuration:
+
+```json
+{
+  "share_with_worktrees": true
+}
+```
+
+The default is `false`. Answers from a borrowed index describe the files of this checkout, not those of the worktree, and carry a notice that says so. If you also set `"strict_tree": true`, MCP code queries refuse a borrowed index instead of showing the notice. See [Linked worktree indexes](/guides/indexing/#linked-worktree-indexes).
+
 ## Agent setup
 
 Use `tokensave install --agent <agent>` to select an integration. Most agent configurations are global by default; `--local` uses project-scoped configuration where supported. For example:
