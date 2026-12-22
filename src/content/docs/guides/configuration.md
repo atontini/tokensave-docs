@@ -35,9 +35,9 @@ Starting with 8.0.0-rc.5, project discovery does not use the index of a checkout
 }
 ```
 
-The default is `false`. Answers from a borrowed index describe the files of this checkout, not those of the worktree. A worktree outside this checkout, such as one created with `git worktree add ../feature`, still needs its own index for CLI commands.
+The default is `false`. Answers from a borrowed index describe the files of this checkout, not those of the worktree. The setting does not apply to a worktree outside this checkout, such as one created with `git worktree add ../feature`. Give that worktree its own index.
 
-This setting covers project discovery. An MCP server started in a worktree without an index can still try [startup fallbacks](/reference/mcp/#which-project-a-call-answers). To make sure that it answers from the worktree, run `tokensave init` there and start it with `tokensave serve --path /path/to/worktree`. See [Linked worktree indexes](/guides/indexing/#linked-worktree-indexes).
+This setting covers project discovery. An MCP server started in a worktree without an index can still try [startup fallbacks](/reference/mcp/#which-project-a-call-answers). To make sure that it answers from the worktree, run `tokensave init /path/to/worktree` and start it with `tokensave serve --path /path/to/worktree`. See [Linked worktree indexes](/guides/indexing/#linked-worktree-indexes).
 
 ## Agent setup
 

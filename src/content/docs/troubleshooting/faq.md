@@ -23,10 +23,10 @@ Starting with 8.0.0-rc.5, a linked Git worktree does not use the index of the ch
 
 It is probably using the index of another checkout. This happens when the worktree has no index of its own and:
 
-- it lies inside its main checkout, on 7.19.1, or on a later version when that checkout sets `share_with_worktrees`
+- it lies inside its main checkout. Versions before 8.0.0-rc.5 always use that index; later ones do so only when that checkout sets `share_with_worktrees`
 - an MCP server started in it used one of its [startup fallbacks](/reference/mcp/#which-project-a-call-answers)
 
-Run `tokensave init` in the worktree. To make an MCP server use that index, start it with `tokensave serve --path /path/to/worktree`.
+Run `tokensave init /path/to/worktree`. To make an MCP server use that index, start it with `tokensave serve --path /path/to/worktree`.
 
 ## Where are command errors explained?
 
